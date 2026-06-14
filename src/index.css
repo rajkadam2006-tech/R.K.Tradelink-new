@@ -1,0 +1,277 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=DM+Mono:wght@400;500&display=swap');
+
+/* ── Design tokens ─────────────────────────────────────────── */
+:root {
+  /* Core palette */
+  --ink:        #0f1117;
+  --ink-soft:   #3a3d4a;
+  --ink-muted:  #7a7f94;
+  --ink-faint:  #b0b5c8;
+
+  --surface:    #ffffff;
+  --surface-1:  #f8f8fb;
+  --surface-2:  #f0f1f7;
+  --surface-3:  #e4e6f0;
+
+  --accent:     #1a56db;        /* electric blue */
+  --accent-dk:  #1241b0;
+  --accent-lt:  #eff4ff;
+  --accent-mid: #3b74f5;
+
+  --copper:     #c07827;        /* warm secondary */
+  --copper-lt:  #fdf3e7;
+
+  --success:    #0d9488;
+
+  /* Elevation */
+  --shadow-xs:  0 1px 3px rgba(15,17,23,0.06), 0 1px 2px rgba(15,17,23,0.04);
+  --shadow-sm:  0 4px 12px rgba(15,17,23,0.08), 0 2px 4px rgba(15,17,23,0.04);
+  --shadow-md:  0 8px 28px rgba(15,17,23,0.10), 0 4px 8px rgba(15,17,23,0.05);
+  --shadow-lg:  0 20px 48px rgba(15,17,23,0.12), 0 8px 16px rgba(15,17,23,0.06);
+  --shadow-xl:  0 32px 80px rgba(15,17,23,0.14);
+
+  /* Typography */
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body:    'DM Sans', system-ui, sans-serif;
+  --font-mono:    'DM Mono', monospace;
+
+  /* Motion */
+  --ease-out:   cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-inout: cubic-bezier(0.4, 0, 0.2, 1);
+  --dur-fast:   180ms;
+  --dur-base:   280ms;
+  --dur-slow:   480ms;
+
+  /* Layout */
+  --max-w: 1160px;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+}
+
+/* ── Reset ──────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  font-family: var(--font-body);
+  background: var(--surface);
+  color: var(--ink);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+img { display: block; max-width: 100%; }
+a { text-decoration: none; color: inherit; }
+button { font-family: inherit; cursor: pointer; }
+
+/* ── Scrollbar ──────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--surface-1); }
+::-webkit-scrollbar-thumb { background: var(--surface-3); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: var(--ink-faint); }
+
+/* ── Layout helpers ─────────────────────────────────────────── */
+.container {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 32px;
+}
+@media (max-width: 640px) { .container { padding: 0 20px; } }
+
+.section      { padding: 96px 0; }
+.section--lg  { padding: 120px 0; }
+.section--sm  { padding: 64px 0; }
+
+/* ── Typography ─────────────────────────────────────────────── */
+.label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  display: inline-block;
+  margin-bottom: 10px;
+}
+.label--copper { color: var(--copper); }
+.label--muted  { color: var(--ink-muted); }
+
+.display-xl {
+  font-family: var(--font-display);
+  font-size: clamp(44px, 6vw, 80px);
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.display-lg {
+  font-family: var(--font-display);
+  font-size: clamp(32px, 4.5vw, 56px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.display-md {
+  font-family: var(--font-display);
+  font-size: clamp(24px, 3vw, 36px);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--ink);
+}
+.body-lg  { font-size: 18px; line-height: 1.7; color: var(--ink-soft); }
+.body-md  { font-size: 15px; line-height: 1.7; color: var(--ink-soft); }
+.body-sm  { font-size: 13px; line-height: 1.6; color: var(--ink-muted); }
+
+.text-accent  { color: var(--accent); }
+.text-copper  { color: var(--copper); }
+.text-muted   { color: var(--ink-muted); }
+
+/* ── Divider ─────────────────────────────────────────────────── */
+.rule {
+  display: block;
+  width: 40px;
+  height: 2px;
+  background: var(--accent);
+  border-radius: 99px;
+  margin: 16px 0 28px;
+}
+.rule--center { margin: 16px auto 28px; }
+.rule--copper { background: var(--copper); }
+
+/* ── Buttons ─────────────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  padding: 13px 28px;
+  border-radius: var(--radius-sm);
+  border: none;
+  transition: all var(--dur-base) var(--ease-out);
+  white-space: nowrap;
+}
+.btn--primary {
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(26,86,219,0.3), 0 1px 2px rgba(26,86,219,0.2);
+}
+.btn--primary:hover {
+  background: var(--accent-dk);
+  box-shadow: 0 6px 20px rgba(26,86,219,0.35), 0 2px 6px rgba(26,86,219,0.2);
+  transform: translateY(-1px);
+}
+.btn--outline {
+  background: transparent;
+  color: var(--ink);
+  border: 1.5px solid var(--surface-3);
+}
+.btn--outline:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-lt);
+  transform: translateY(-1px);
+}
+.btn--ghost {
+  background: transparent;
+  color: var(--accent);
+  padding: 12px 20px;
+}
+.btn--ghost:hover { background: var(--accent-lt); }
+.btn--lg { padding: 16px 36px; font-size: 15px; border-radius: var(--radius-md); }
+.btn--sm { padding: 9px 18px; font-size: 13px; }
+
+/* ── Cards ───────────────────────────────────────────────────── */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--surface-3);
+  border-radius: var(--radius-lg);
+  padding: 32px;
+  transition: all var(--dur-base) var(--ease-out);
+}
+.card:hover {
+  box-shadow: var(--shadow-md);
+  border-color: transparent;
+  transform: translateY(-3px);
+}
+.card--flat {
+  background: var(--surface-1);
+  border-color: transparent;
+}
+.card--flat:hover {
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  border-color: var(--surface-3);
+}
+
+/* ── Badges ──────────────────────────────────────────────────── */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 4px 12px;
+  border-radius: 99px;
+}
+.badge--blue   { background: var(--accent-lt); color: var(--accent); }
+.badge--copper { background: var(--copper-lt); color: var(--copper); }
+.badge--gray   { background: var(--surface-2); color: var(--ink-soft); }
+
+/* ── Reveal animation ────────────────────────────────────────── */
+@keyframes revealUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes revealFade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-8px); }
+}
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+@keyframes pulse-ring {
+  0%   { transform: scale(1);   opacity: 0.6; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+
+/* ── Page hero (shared) ──────────────────────────────────────── */
+.page-hero {
+  padding: 160px 0 80px;
+  background: var(--surface-1);
+  border-bottom: 1px solid var(--surface-3);
+  position: relative;
+  overflow: hidden;
+}
+.page-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 700px 400px at 80% 50%, rgba(26,86,219,0.04) 0%, transparent 70%),
+    radial-gradient(ellipse 400px 300px at 20% 80%, rgba(192,120,39,0.04) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+/* ── Grid bg ─────────────────────────────────────────────────── */
+.dot-grid {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, rgba(15,17,23,0.06) 1px, transparent 1px);
+  background-size: 28px 28px;
+  pointer-events: none;
+}
+
+/* ── Responsive helpers ──────────────────────────────────────── */
+@media (max-width: 768px) {
+  .section    { padding: 64px 0; }
+  .section--lg { padding: 80px 0; }
+  .hide-mobile { display: none !important; }
+}
